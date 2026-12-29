@@ -103,19 +103,37 @@ def expand(data, base, depth=0):
 
 
 def cms_probe(api):
+    """三重校验：分类 -> 列表 -> 详情播放串，任何一步为空就判死"""
     base = api.split("?")[0]
     sep = "&" if "?" in base else "?"
     start = time.time()
-    for suffix in ("ac=list&pg=1", "ac=videolist&pg=1"):
-        try:
-            data = json.loads(http_get(f"{base}{sep}{suffix}"))
-            cost = round(time.time() - start, 2)
-            names = [c.get("type_name", "") for c in (data.get("class") or []) if isinstance(c, dict)]
-            if names:
-                return True, names, cost
-        except Exception:  # noqa: BLE001
-            continue
-    return False, [], 99
+    try:
+        head = json.loads(http_get(f"{base}{sep}ac=list&pg=1"))
+    except Exception:  # noqa: BLE001
+        return False, [], 99
+    names = [c.get("type_name", "") for c in (head.get("class") or []) if isinstance(c, dict)]
+    if not names:
+        return False, [], 99
+    try:
+        listing = json.loads(http_get(f"{base}{sep}ac=videolist&pg=1"))
+        items = listing.get("list") or []
+    except Exception:  # noqa: BLE001
+        return False, names, 99
+    if not items:
+        return False, names, 99
+    vid = items[0].get("vod_id")
+    if vid in (None, ""):
+        return False, names, 99
+    try:
+        detail = json.loads(http_get(f"{base}{sep}ac=detail&ids={vid}"))
+        det = (detail.get("list") or [{}])[0]
+    except Exception:  # noqa: BLE001
+        return False, names, 99
+    play = (det.get("vod_play_url") or "").strip()
+    cost = round(time.time() - start, 2)
+    if not play:
+        return False, names, cost
+    return True, names, cost
 
 
 def main():
@@ -194,7 +212,7 @@ def main():
     cfg = {
         "name": "个人测试影视源（自动维护）",
         "notice": "个人测试用途，仅收集公开可访问的接口地址，不托管、不存储任何影视内容",
-        "sites": sites_out,
+        "sites": [x for x in sites_out if x["type"] == 1],
         "parses": parses[:10],
         "flags": FLAGS,
         "lives": [{"name": "IPTV 直播", "type": 0, "url": LIVE_M3U, "playerType": 1}],
@@ -203,6 +221,13 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "source.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(cfg, fh, ensure_ascii=False, indent=2)
+
+    # 完整版（含 JS 源，需要播放器支持 JS 引擎）
+    full = dict(cfg)
+    full["sites"] = sites_out
+    full["name"] = "个人测试影视源（含JS源）"
+    with open(os.path.join(OUT_DIR, "full.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(full, fh, ensure_ascii=False, indent=2)
 
     # 纯 CMS 版本：不依赖 JS 引擎，兼容性最好
     cms_only = dict(cfg)
