@@ -1,9 +1,9 @@
 {
   "cms_candidates": 10,
-  "cms_alive": 1,
+  "cms_alive": 5,
   "js_sites": 70,
-  "total_sites": 71,
-  "sites_with_documentary": 1,
+  "total_sites": 75,
+  "sites_with_documentary": 5,
   "parses": 10,
-  "updated_at": "2026-12-29 09:29:05"
+  "updated_at": "2026-12-29 01:30:11"
 }
