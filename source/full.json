@@ -3,6 +3,46 @@
   "notice": "个人测试用途，仅收集公开可访问的接口地址，不托管、不存储任何影视内容",
   "sites": [
     {
+      "key": "hd01",
+      "name": "厂长资源 4K",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "hd02",
+      "name": "4K电影网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/4K%E7%94%B5%E5%BD%B1%E7%BD%91.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "hd03",
+      "name": "Fun4K",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/Fun4K.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "hd04",
+      "name": "4K HDR 磁力",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
+      "ext": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js/4khdr.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "cms001",
       "name": "影视 • 巨量·1",
       "type": 1,
@@ -22,9 +62,9 @@
     },
     {
       "key": "cms003",
-      "name": "最大资源·3",
+      "name": "影视 • 最大·3",
       "type": 1,
-      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "api": "https://api.zuidapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -40,16 +80,7 @@
     },
     {
       "key": "cms005",
-      "name": "豪华资源·5",
-      "type": 1,
-      "api": "https://hhzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cms006",
-      "name": "光速资源·6",
+      "name": "光速资源·5",
       "type": 1,
       "api": "https://api.guangsuapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -57,8 +88,8 @@
       "filterable": 1
     },
     {
-      "key": "cms007",
-      "name": "红牛资源·7",
+      "key": "cms006",
+      "name": "红牛资源·6",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod",
       "searchable": 1,
@@ -66,8 +97,8 @@
       "filterable": 1
     },
     {
-      "key": "cms008",
-      "name": "影视 • 魔都·8",
+      "key": "cms007",
+      "name": "影视 • 魔都·7",
       "type": 1,
       "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
       "searchable": 1,
@@ -75,8 +106,8 @@
       "filterable": 1
     },
     {
-      "key": "cms009",
-      "name": "魔都资源·9",
+      "key": "cms008",
+      "name": "魔都资源·8",
       "type": 1,
       "api": "https://www.mdzyapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -84,8 +115,8 @@
       "filterable": 1
     },
     {
-      "key": "cms010",
-      "name": "影视 • 量子[直连]·10",
+      "key": "cms009",
+      "name": "影视 • 量子[直连]·9",
       "type": 1,
       "api": "https://lzzyapi.com/api.php/provide/vod/",
       "searchable": 1,
@@ -93,8 +124,8 @@
       "filterable": 1
     },
     {
-      "key": "cms011",
-      "name": "影视 • 电影天堂·11",
+      "key": "cms010",
+      "name": "影视 • 电影天堂·10",
       "type": 1,
       "api": "https://api.dyttcj.com/api.php/provide/vod",
       "searchable": 1,
@@ -102,8 +133,8 @@
       "filterable": 1
     },
     {
-      "key": "cms012",
-      "name": "影视 • 非凡[直连]·12",
+      "key": "cms011",
+      "name": "影视 • 非凡[直连]·11",
       "type": 1,
       "api": "http://ffzy.tv/api.php/provide/vod/",
       "searchable": 1,
@@ -111,8 +142,8 @@
       "filterable": 1
     },
     {
-      "key": "cms013",
-      "name": "非凡资源·13",
+      "key": "cms012",
+      "name": "非凡资源·12",
       "type": 1,
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
       "searchable": 1,
@@ -120,8 +151,8 @@
       "filterable": 1
     },
     {
-      "key": "cms014",
-      "name": "影视 • 尤酷[直连]·14",
+      "key": "cms013",
+      "name": "影视 • 尤酷[直连]·13",
       "type": 1,
       "api": "https://api.ukuapi88.com/api.php/provide/vod/",
       "searchable": 1,
@@ -129,8 +160,8 @@
       "filterable": 1
     },
     {
-      "key": "cms015",
-      "name": "影视 • 建安·15",
+      "key": "cms014",
+      "name": "影视 • 建安·14",
       "type": 1,
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "searchable": 1,
