@@ -38,6 +38,7 @@ CONFIG_SOURCES = [
     BASE + "0827.json",
     BASE + "XYQ.json",
     BASE + "js.json",
+    "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
 ]
 
 JS_NAME_RE = re.compile(
@@ -202,6 +203,27 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "source.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(cfg, fh, ensure_ascii=False, indent=2)
+
+    # 纯 CMS 版本：不依赖 JS 引擎，兼容性最好
+    cms_only = dict(cfg)
+    cms_only["sites"] = [x for x in sites_out if x["type"] == 1]
+    cms_only["name"] = "个人测试影视源（纯采集站）"
+    with open(os.path.join(OUT_DIR, "cms.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(cms_only, fh, ensure_ascii=False, indent=2)
+
+    # 多仓入口（字符串数组写法，兼容更多分支）
+    with open(os.path.join(OUT_DIR, "multi.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(
+            {
+                "name": "个人测试影视源（多仓）",
+                "urls": [
+                    "https://gh-proxy.com/https://raw.githubusercontent.com/cyy153/AnyMovie-Source/main/source/source.json"
+                ],
+            },
+            fh,
+            ensure_ascii=False,
+            indent=2,
+        )
 
     with open(os.path.join(OUT_DIR, "index.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(
