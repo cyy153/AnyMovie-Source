@@ -30,6 +30,35 @@ WORKERS = 32
 MAX_CMS = 60
 MAX_JS = 70
 
+# 公开的主流采集站接口（资源更新快，覆盖最新影视）
+CURATED_CMS = [
+    ("电影天堂", "https://caiji.dyttzyapi.com/api.php/provide/vod"),
+    ("量子资源", "https://cj.lziapi.com/api.php/provide/vod"),
+    ("黑木耳", "https://json.heimuer.xyz/api.php/provide/vod"),
+    ("非凡资源", "https://api.ffzyapi.com/api.php/provide/vod"),
+    ("无尽资源", "https://api.wujinapi.me/api.php/provide/vod"),
+    ("如意资源", "https://cj.rycjapi.com/api.php/provide/vod"),
+    ("天空资源", "https://api.tiankongapi.com/api.php/provide/vod"),
+    ("1080资源", "https://api.1080zyku.com/inc/api.php"),
+    ("小猫咪", "https://zy.xiaomaomi.cc/api.php/provide/vod"),
+    ("茅台资源", "https://caiji.maotaizy.cc/api.php/provide/vod"),
+    ("红牛资源", "https://www.hongniuzy2.com/api.php/provide/vod"),
+    ("快看资源", "https://api.kuaikanzy.net/api.php/provide/vod"),
+    ("光速资源", "https://api.guangsuapi.com/api.php/provide/vod"),
+    ("U酷资源", "https://cj.ukuzy.com/api.php/provide/vod"),
+    ("暴风资源", "https://bfzyapi.com/api.php/provide/vod"),
+    ("闪电资源", "https://sdzyapi.com/api.php/provide/vod"),
+    ("极速资源", "https://jszyapi.com/api.php/provide/vod"),
+    ("魔都资源", "https://www.mdzyapi.com/api.php/provide/vod"),
+    ("天涯资源", "https://tyyszy.com/api.php/provide/vod"),
+    ("新浪资源", "https://api.xinlangapi.com/xinlangapi.php/provide/vod"),
+    ("百度云", "https://api.apibdzy.com/api.php/provide/vod"),
+    ("最大资源", "https://api.zuidapi.com/api.php/provide/vod"),
+    ("豪华资源", "https://hhzyapi.com/api.php/provide/vod"),
+    ("索尼资源", "https://suoniapi.com/api.php/provide/vod"),
+    ("卧龙资源", "https://collect.wolongzyw.com/api.php/provide/vod"),
+]
+
 BASE = "https://raw.githubusercontent.com/gaotianliuyun/gao/master/"
 CONFIG_SOURCES = [
     BASE + "0821.json",
@@ -149,6 +178,8 @@ def main():
         all_parses.extend(parses)
 
     cms, js = {}, {}
+    for cname, capi in CURATED_CMS:
+        cms.setdefault(capi, (cname, {"name": cname, "api": capi, "type": 1}))
     for s in all_sites:
         api = (s.get("api") or "").strip()
         name = (s.get("name") or "").strip()
@@ -167,7 +198,15 @@ def main():
     check = lambda item: (lambda a: (a[0], a[1], a[2], item[0], item[1][0], item[1][1]))(cms_probe(item[0]))  # noqa: E731
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(check, list(cms.items())))
-    good = sorted([r for r in results if r[0]], key=lambda r: -(len(r[1]) * 2 - r[2]))
+    # 同一域名的重复站只留响应最快的一条
+    best_host = {}
+    for r in results:
+        if not r[0]:
+            continue
+        host = urllib.parse.urlparse(r[3]).netloc.lower()
+        if host not in best_host or r[2] < best_host[host][2]:
+            best_host[host] = r
+    good = sorted(best_host.values(), key=lambda r: -(len(r[1]) * 2 - r[2]))
     print(f"[3/4] CMS 可用 {len(good)} / {len(cms)}")
 
     sites_out = []
@@ -280,6 +319,7 @@ def main():
     with open(STATUS_FILE, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(stats, fh, ensure_ascii=False, indent=2)
 
+    print("  可用采集站:", "、".join(r[4] for r in good))
     print(f"[4/4] 输出站点 {len(sites_out)} 个（CMS {len(sites_out) - min(len(js_sorted), MAX_JS)} + JS {min(len(js_sorted), MAX_JS)}），含纪录片分类的 CMS 站点 {doc_sites} 个")
     for r in good[:8]:
         print(f"  {r[4][:20]:22s} 分类 {len(r[1]):2d} 耗时 {r[2]:>5}s")
