@@ -76,6 +76,16 @@ JS_NAME_RE = re.compile(
     re.I,
 )
 
+# 指定要加入的 4K / 高码率源（JS 引擎源，需播放器支持）
+GAO = "https://raw.githubusercontent.com/gaotianliuyun/gao/master/"
+DRPY = GAO + "lib/drpy2.min.js"
+CURATED_JS = [
+    ("厂长资源 4K", DRPY, GAO + "js/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js"),
+    ("4K电影网", DRPY, GAO + "js/4K%E7%94%B5%E5%BD%B1%E7%BD%91.js"),
+    ("Fun4K", DRPY, GAO + "js/Fun4K.js"),
+    ("4K HDR 磁力", DRPY, GAO + "js/4khdr.js"),
+]
+
 FLAGS = [
     "youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv",
     "mgtv", "wasu", "bilibili", "renrenmi",
@@ -216,6 +226,19 @@ def main():
     print(f"[3/4] CMS 可用 {len(good)} / {len(cms)}")
 
     sites_out = []
+    for i, (nm, api, ext) in enumerate(CURATED_JS, 1):
+        sites_out.append(
+            {
+                "key": f"hd{i:02d}",
+                "name": nm,
+                "type": 3,
+                "api": api,
+                "ext": ext,
+                "searchable": 1,
+                "quickSearch": 1,
+                "filterable": 1,
+            }
+        )
     for i, (ok, cats, cost, api, name, site) in enumerate(good[:MAX_CMS], 1):
         entry = {
             "key": f"cms{i:03d}",
@@ -257,7 +280,8 @@ def main():
     cfg = {
         "name": "个人测试影视源（自动维护）",
         "notice": "个人测试用途，仅收集公开可访问的接口地址，不托管、不存储任何影视内容",
-        "sites": [x for x in sites_out if x["type"] == 1],
+        "sites": [x for x in sites_out if str(x["key"]).startswith("hd")]
+        + [x for x in sites_out if x["type"] == 1],
         "parses": parses[:10],
         "flags": FLAGS,
         "lives": [{"name": "IPTV 直播", "type": 0, "url": LIVE_M3U, "playerType": 1}],
