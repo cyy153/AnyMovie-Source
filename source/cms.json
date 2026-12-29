@@ -67,18 +67,18 @@
     },
     {
       "key": "cms008",
-      "name": "影视 • 量子[直连]·8",
+      "name": "影视 • 天涯·8",
       "type": 1,
-      "api": "https://lzzyapi.com/api.php/provide/vod/",
+      "api": "http://tyyszy.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
       "key": "cms009",
-      "name": "影视 • 天涯·9",
+      "name": "影视 • 量子[直连]·9",
       "type": 1,
-      "api": "http://tyyszy.com/api.php/provide/vod",
+      "api": "https://lzzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -106,6 +106,15 @@
       "name": "影视 • 尤酷[直连]·12",
       "type": 1,
       "api": "https://api.ukuapi88.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cms013",
+      "name": "影视 • 建安·13",
+      "type": 1,
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
