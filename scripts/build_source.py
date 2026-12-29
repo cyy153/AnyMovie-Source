@@ -210,7 +210,7 @@ def main():
                 "urls": [
                     {
                         "name": "影视点播（自动更新）",
-                        "url": "https://raw.githubusercontent.com/cyy153/AnyMovie-Source/main/source/source.json",
+                        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/cyy153/AnyMovie-Source/main/source/source.json",
                     }
                 ],
             },
