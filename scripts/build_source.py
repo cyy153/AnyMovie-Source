@@ -159,10 +159,16 @@ def cms_probe(api):
     except Exception:  # noqa: BLE001
         return False, names, 99
     play = (det.get("vod_play_url") or "").strip()
-    cost = round(time.time() - start, 2)
     if not play:
-        return False, names, cost
-    return True, names, cost
+        return False, names, round(time.time() - start, 2)
+    # 搜索校验：搜索结果为空的话，App 里同一部片只有一条来源
+    try:
+        found = json.loads(http_get(f"{base}{sep}ac=detail&wd=%E8%AE%A9%E5%AD%90%E5%BC%B9%E9%A3%9E&pg=1"))
+        if not (found.get("list") or []):
+            return False, names, 99
+    except Exception:  # noqa: BLE001
+        return False, names, 99
+    return True, names, round(time.time() - start, 2)
 
 
 def main():
