@@ -89,18 +89,18 @@
     },
     {
       "key": "cms006",
-      "name": "新浪资源·6",
+      "name": "豪华资源·6",
       "type": 1,
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
       "key": "cms007",
-      "name": "豪华资源·7",
+      "name": "新浪资源·7",
       "type": 1,
-      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -188,18 +188,18 @@
     },
     {
       "key": "cms017",
-      "name": "影视 • 电影天堂·17",
+      "name": "电影天堂·17",
       "type": 1,
-      "api": "https://api.dyttcj.com/api.php/provide/vod",
+      "api": "https://caiji.dyttzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
       "key": "cms018",
-      "name": "电影天堂·18",
+      "name": "影视 • 电影天堂·18",
       "type": 1,
-      "api": "https://caiji.dyttzyapi.com/api.php/provide/vod",
+      "api": "https://api.dyttcj.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
